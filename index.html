@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WOSOL Concierge — Knowledge Hub | المكتبة المعرفية</title>
+<meta name="description" content="مركز تعلّم خاص لفهم عالم الكونسيرج الفاخر، عملاء الثروات العالية، الضيافة الراقية، الشراكات، والتفاوض"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <span class="brand-name">WOSOL</span>
+  </div>
+
+  <nav class="nav-links">
+    <button id="nav-pod"      class="nav-link active" onclick="switchSection('pod',this)">البودكاست</button>
+    <button id="nav-movies"   class="nav-link"        onclick="switchSection('movies',this)">الأفلام والمسلسلات</button>
+    <button id="nav-articles" class="nav-link"        onclick="switchSection('articles',this)">المقالات</button>
+    <button id="nav-plan"     class="nav-link"        onclick="switchSection('plan',this)">خطة 30 يوم</button>
+    <button id="nav-notes"    class="nav-link"        onclick="switchSection('notes',this)">ملاحظاتي</button>
+    <button id="nav-action"   class="nav-link"        onclick="switchSection('action',this)">خطة العمل</button>
+  </nav>
+
+  <div class="header-right">
+    <button class="lang-btn" id="langBtn" onclick="setLang(document.documentElement.lang==='ar'?'en':'ar')">EN</button>
+    <button class="ham-btn" id="ham"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav class="nav-mobile" id="nav-mobile">
+  <button class="nav-link" onclick="switchSection('pod',this)">البودكاست</button>
+  <button class="nav-link" onclick="switchSection('movies',this)">الأفلام والمسلسلات</button>
+  <button class="nav-link" onclick="switchSection('articles',this)">المقالات</button>
+  <button class="nav-link" onclick="switchSection('plan',this)">خطة 30 يوم</button>
+  <button class="nav-link" onclick="switchSection('notes',this)">ملاحظاتي</button>
+  <button class="nav-link" onclick="switchSection('action',this)">خطة العمل</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <span class="hero-label">WOSOL Concierge · Private Knowledge System</span>
+      <h1 class="hero-title" id="hero-title">مكتبة WOSOL المعرفية</h1>
+      <p class="hero-sub" id="hero-sub">مركز تعلّم خاص لفهم عالم الكونسيرج الفاخر، عملاء الثروات العالية، الضيافة الراقية، الشراكات، التفاوض، وتجربة العميل.</p>
+      <div class="hero-ctas">
+        <button id="hero-cta1" class="btn btn-primary" onclick="switchSection('pod',document.querySelector('.nav-link'))">ابدأ من أفضل 5 بودكاست</button>
+        <button id="hero-cta2" class="btn btn-ghost"   onclick="switchSection('plan',document.querySelectorAll('.nav-link')[3])">شاهد خطة 30 يوم</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="vis-brand">
+        <div class="brand-icon" style="width:24px;height:24px;font-size:12px">✦</div>
+        <span class="vis-logo">WOSOL KNOWLEDGE HUB</span>
+      </div>
+      <div class="vis-divider"></div>
+      <div class="vis-item">
+        <span class="vis-icon">🎙️</span>
+        <div class="vis-info">
+          <div class="vis-name">Podcasts Library</div>
+          <div class="vis-cat">22 curated episodes · Luxury & Wealth</div>
+        </div>
+      </div>
+      <div class="vis-item">
+        <span class="vis-icon">🎬</span>
+        <div class="vis-info">
+          <div class="vis-name">Films & Series</div>
+          <div class="vis-cat">14 works · UHNW & Service Excellence</div>
+        </div>
+      </div>
+      <div class="vis-item">
+        <span class="vis-icon">📄</span>
+        <div class="vis-info">
+          <div class="vis-name">Articles & Resources</div>
+          <div class="vis-cat">12 strategic references</div>
+        </div>
+      </div>
+      <div class="vis-item">
+        <span class="vis-icon">📅</span>
+        <div class="vis-info">
+          <div class="vis-name">30-Day Learning Plan</div>
+          <div class="vis-cat">Structured roadmap · Actionable ideas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div id="stats-bar"></div>
+</div>
+
+<!-- STRATEGIC PURPOSE (always visible above tabs) -->
+<div style="max-width:1100px;margin:0 auto;padding:36px 24px 0">
+  <div class="purpose-section" id="purpose-section">
+    <span class="purpose-label">الهدف الاستراتيجي · Strategic Purpose</span>
+    <h2 class="purpose-title" id="purpose-title">الهدف الاستراتيجي</h2>
+    <p class="purpose-body" id="purpose-body">العرض ليس مجرد تجميع روابط. الهدف هو بناء عقلية Growth Engineer داخل WOSOL Concierge.</p>
+    <div class="purpose-points" id="purpose-points">
+      <div class="purpose-point"><div class="pp-dot"></div><span class="pp-text">فهم كيف يفكر عملاء UHNW و HNW</span></div>
+      <div class="purpose-point"><div class="pp-dot"></div><span class="pp-text">تعلّم لغة الفخامة الهادئة</span></div>
+      <div class="purpose-point"><div class="pp-dot"></div><span class="pp-text">تطوير مهارة التفاوض وبناء الشراكات</span></div>
+      <div class="purpose-point"><div class="pp-dot"></div><span class="pp-text">فهم الضيافة كمنظومة تجربة وليست خدمة فقط</span></div>
+      <div class="purpose-point"><div class="pp-dot"></div><span class="pp-text">تحويل كل حلقة أو فيلم أو مقال إلى فكرة قابلة للتطبيق داخل WOSOL</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- PODCASTS -->
+  <div class="section-panel active" id="sec-pod"></div>
+
+  <!-- MOVIES -->
+  <div class="section-panel" id="sec-movies"></div>
+
+  <!-- ARTICLES -->
+  <div class="section-panel" id="sec-articles"></div>
+
+  <!-- PLAN -->
+  <div class="section-panel" id="sec-plan"></div>
+
+  <!-- NOTES -->
+  <div class="section-panel" id="sec-notes"></div>
+
+  <!-- ACTION -->
+  <div class="section-panel" id="sec-action"></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span class="footer-brand">✦ WOSOL CONCIERGE · KNOWLEDGE HUB</span>
+  <p class="footer-text" id="footer-text">تم تصميم هذا المركز ليكون مرجعًا معرفيًا خاصًا لتطوير الأداء داخل WOSOL Concierge.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
